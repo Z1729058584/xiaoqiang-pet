@@ -1,0 +1,10 @@
+<Application x:Class="XiaoQiangPet.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <SolidColorBrush x:Key="InkBrush" Color="#2F3338" />
+        <SolidColorBrush x:Key="AmberBrush" Color="#D39B3A" />
+    </Application.Resources>
+</Application>
+

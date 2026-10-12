@@ -1,0 +1,30 @@
+{
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "framesPerSecond": 10,
+    "transparent": true
+  },
+  "animations": {
+    "idle": ["idle_0.png", "idle_0.png", "idle_0.png", "idle_1.png", "idle_0.png", "idle_0.png"],
+    "walk": ["walk_0.png", "walk_1.png"],
+    "follow": ["walk_0.png", "walk_1.png"],
+    "petted": ["pet_0.png"],
+    "dragged": ["drag_0.png"],
+    "eating": ["eat_0.png"],
+    "grooming": ["groom_0.png"],
+    "sleeping": ["sleep_0.png", "sleep_0.png", "sleep_1.png", "sleep_0.png"]
+  },
+  "mirrorable": ["idle", "walk", "follow", "petted", "dragged", "grooming", "sleeping"],
+  "baseline": 248,
+  "behavior": {
+    "blinkIntervalSeconds": [7, 13],
+    "blinkHoldMilliseconds": 650,
+    "idleCrossfadeMilliseconds": 180,
+    "walkFramesPerSecond": 5,
+    "walkCrossfadeMilliseconds": 75,
+    "walkSpeedPixelsPerSecond": 76,
+    "walkTargetDistancePixels": [180, 460],
+    "movementRefreshMilliseconds": 33
+  }
+}

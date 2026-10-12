@@ -1,0 +1,88 @@
+<Window x:Class="XiaoQiangPet.OnboardingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="创建你的桌面伙伴" Width="610" Height="650" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Background="#F5F4F1" FontFamily="Microsoft YaHei UI">
+    <Grid Margin="30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="创建你的桌面伙伴" FontSize="25" FontWeight="SemiBold" Foreground="#2F3338" />
+            <TextBlock Text="先认识一下，以后的陪伴才会更像它自己。" Margin="0,5,0,0" Foreground="#687078" />
+        </StackPanel>
+
+        <TabControl x:Name="StepTabs" Grid.Row="1" Margin="0,22,0,18" Background="Transparent">
+            <TabItem Header="1  基本信息">
+                <StackPanel Margin="18,24">
+                    <TextBlock Text="宠物名字" Foreground="#4B5056" />
+                    <TextBox x:Name="NameBox" Height="34" Margin="0,7,0,18" Padding="8,5" MaxLength="12" />
+                    <TextBlock Text="它怎么称呼你" Foreground="#4B5056" />
+                    <TextBox x:Name="OwnerBox" Height="34" Margin="0,7,0,18" Padding="8,5" MaxLength="12" />
+                    <TextBlock Text="生日（可选）" Foreground="#4B5056" />
+                    <DatePicker x:Name="BirthdayPicker" Height="34" Margin="0,7,0,0" />
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="2  性格">
+                <StackPanel Margin="18,24">
+                    <TextBlock Text="活泼程度" Foreground="#4B5056" />
+                    <Slider x:Name="ActivitySlider" Minimum="0" Maximum="100" TickFrequency="10" Margin="0,8,0,22" />
+                    <TextBlock Text="黏人程度" Foreground="#4B5056" />
+                    <Slider x:Name="AttachmentSlider" Minimum="0" Maximum="100" TickFrequency="10" Margin="0,8,0,22" />
+                    <TextBlock Text="好奇程度" Foreground="#4B5056" />
+                    <Slider x:Name="CuriositySlider" Minimum="0" Maximum="100" TickFrequency="10" Margin="0,8,0,10" />
+                    <TextBlock Text="左侧更安静、独立、慢热；右侧更活泼、黏人、好奇。"
+                               FontSize="12" Foreground="#73797F" TextWrapping="Wrap" />
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="3  生活方式">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="18,20">
+                        <TextBlock Text="习惯" Foreground="#4B5056" Margin="0,0,0,8" />
+                        <WrapPanel x:Name="HabitPanel" />
+                        <TextBox x:Name="CustomHabitsBox" Height="32" Margin="0,7,0,16" Padding="7,4"
+                                 ToolTip="用逗号分隔自定义习惯" />
+                        <TextBlock Text="爱好" Foreground="#4B5056" Margin="0,0,0,8" />
+                        <WrapPanel x:Name="HobbyPanel" />
+                        <TextBox x:Name="CustomHobbiesBox" Height="32" Margin="0,7,0,16" Padding="7,4"
+                                 ToolTip="用逗号分隔自定义爱好" />
+                        <TextBlock Text="主动行为频率" Foreground="#4B5056" />
+                        <Slider x:Name="FrequencySlider" Minimum="0" Maximum="100" TickFrequency="10" Margin="0,7,0,14" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,8,0">
+                                <TextBlock Text="安静时段开始" Foreground="#4B5056" />
+                                <ComboBox x:Name="QuietStartBox" Height="30" Margin="0,6,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                <TextBlock Text="安静时段结束" Foreground="#4B5056" />
+                                <ComboBox x:Name="QuietEndBox" Height="30" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button Content="使用默认设置" Width="104" Height="34" Click="Skip_Click" />
+            <Button x:Name="PreviousButton" Grid.Column="2" Content="上一步" Width="78" Height="34"
+                    Margin="0,0,8,0" Click="Previous_Click" IsEnabled="False" />
+            <Button x:Name="NextButton" Grid.Column="3" Content="下一步" Width="86" Height="34"
+                    Background="#D39B3A" Foreground="White" BorderBrush="#B9852D" Click="Next_Click" />
+        </Grid>
+    </Grid>
+</Window>

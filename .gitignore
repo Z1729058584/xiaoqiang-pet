@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+outputs/
+work/
+.vs/
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key

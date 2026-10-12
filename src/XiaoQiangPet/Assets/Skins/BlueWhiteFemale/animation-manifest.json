@@ -1,0 +1,143 @@
+{
+  "id": "blue-white-female",
+  "name": "蓝白母猫",
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "transparent": true
+  },
+  "sequences": {
+    "idle-blink-8": {
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_5",
+        "idle_6",
+        "idle_7"
+      ],
+      "durationMilliseconds": 110
+    },
+    "walk-grid-8": {
+      "frames": [
+        "walk_0",
+        "walk_1",
+        "walk_2",
+        "walk_3",
+        "walk_4",
+        "walk_5",
+        "walk_6",
+        "walk_7"
+      ],
+      "durationMilliseconds": 85
+    },
+    "petted-attention-6": {
+      "frames": [
+        "petted_0",
+        "petted_1",
+        "petted_2",
+        "petted_3",
+        "petted_4",
+        "petted_5"
+      ],
+      "durationMilliseconds": 120
+    },
+    "drag-land-grid-8": {
+      "frames": [
+        "drag_0",
+        "drag_1",
+        "drag_2",
+        "land_0",
+        "land_1",
+        "land_2",
+        "land_3",
+        "land_4"
+      ],
+      "durationMilliseconds": 90
+    },
+    "eat-7": {
+      "frames": [
+        "eat_0",
+        "eat_1",
+        "eat_2",
+        "eat_3",
+        "eat_4",
+        "eat_5",
+        "eat_6"
+      ],
+      "durationMilliseconds": 130
+    },
+    "groom-8": {
+      "frames": [
+        "groom_0",
+        "groom_1",
+        "groom_2",
+        "groom_3",
+        "groom_4",
+        "groom_5",
+        "groom_6",
+        "groom_7"
+      ],
+      "durationMilliseconds": 130
+    },
+    "sleep-6": {
+      "frames": [
+        "sleep_0",
+        "sleep_1",
+        "sleep_2",
+        "sleep_3",
+        "sleep_4",
+        "sleep_5"
+      ],
+      "durationMilliseconds": 360
+    },
+    "watching-4": {
+      "frames": [
+        "watching_0",
+        "watching_1",
+        "watching_2",
+        "watching_3"
+      ],
+      "durationMilliseconds": 260
+    },
+    "playing-grid-8": {
+      "frames": [
+        "playing_0",
+        "playing_1",
+        "playing_2",
+        "playing_3",
+        "playing_4",
+        "playing_5",
+        "playing_6",
+        "playing_7"
+      ],
+      "durationMilliseconds": 85
+    },
+    "stretch-6": {
+      "frames": [
+        "stretch_0",
+        "stretch_1",
+        "stretch_2",
+        "stretch_3",
+        "stretch_4",
+        "stretch_5"
+      ],
+      "durationMilliseconds": 120
+    },
+    "sing-talk-8": {
+      "frames": [
+        "sing_0",
+        "sing_1",
+        "sing_2",
+        "sing_3",
+        "sing_4",
+        "sing_5",
+        "sing_6",
+        "sing_7"
+      ],
+      "durationMilliseconds": 105
+    }
+  }
+}

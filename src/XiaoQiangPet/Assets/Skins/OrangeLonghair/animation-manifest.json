@@ -1,0 +1,122 @@
+{
+  "id": "orange-longhair",
+  "canvas": [
+    256,
+    256
+  ],
+  "sequences": {
+    "idle": [
+      "idle_0",
+      "idle_1",
+      "idle_2",
+      "idle_3",
+      "idle_4",
+      "idle_5",
+      "idle_6",
+      "idle_7"
+    ],
+    "walk": [
+      "walk_0",
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4",
+      "walk_5",
+      "walk_6",
+      "walk_7"
+    ],
+    "petted": [
+      "petted_0",
+      "petted_1",
+      "petted_2",
+      "petted_3",
+      "petted_4",
+      "petted_5"
+    ],
+    "drag-land": [
+      "drag_0",
+      "drag_1",
+      "drag_2",
+      "land_0",
+      "land_1",
+      "land_2",
+      "land_3",
+      "land_4"
+    ],
+    "eat": [
+      "eat_0",
+      "eat_1",
+      "eat_2",
+      "eat_3",
+      "eat_4",
+      "eat_5",
+      "eat_6"
+    ],
+    "groom": [
+      "groom_0",
+      "groom_1",
+      "groom_2",
+      "groom_3",
+      "groom_4",
+      "groom_5",
+      "groom_6",
+      "groom_7"
+    ],
+    "sleep": [
+      "sleep_0",
+      "sleep_1",
+      "sleep_2",
+      "sleep_3",
+      "sleep_4",
+      "sleep_5"
+    ],
+    "watching": [
+      "watching_0",
+      "watching_1",
+      "watching_2",
+      "watching_3"
+    ],
+    "playing": [
+      "playing_0",
+      "playing_1",
+      "playing_2",
+      "playing_3",
+      "playing_4",
+      "playing_5",
+      "playing_6",
+      "playing_7"
+    ],
+    "stretch": [
+      "stretch_0",
+      "stretch_1",
+      "stretch_2",
+      "stretch_3",
+      "stretch_4",
+      "stretch_5"
+    ],
+    "sing": [
+      "sing_0",
+      "sing_1",
+      "sing_2",
+      "sing_3",
+      "sing_4",
+      "sing_5",
+      "sing_6",
+      "sing_7"
+    ],
+    "backflip": [
+      "backflip_0",
+      "backflip_1",
+      "backflip_2",
+      "backflip_3",
+      "backflip_4",
+      "backflip_5",
+      "backflip_6",
+      "backflip_7",
+      "backflip_8",
+      "backflip_9",
+      "backflip_10",
+      "backflip_11"
+    ]
+  }
+}

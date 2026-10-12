@@ -1,0 +1,33 @@
+<Window x:Class="XiaoQiangPet.PetProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="宠物档案" Width="420" Height="500" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="#F5F4F1" FontFamily="Microsoft YaHei UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock x:Name="NameText" FontSize="25" FontWeight="SemiBold" Foreground="#2F3338" />
+            <TextBlock x:Name="PersonalityText" Margin="0,5,0,0" Foreground="#687078" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,22,0,0">
+            <TextBlock Text="当前状态" FontWeight="SemiBold" Foreground="#2F3338" Margin="0,0,0,10" />
+            <TextBlock x:Name="MoodText" Margin="0,0,0,6" />
+            <ProgressBar x:Name="MoodBar" Height="8" Maximum="100" Margin="0,0,0,12" />
+            <TextBlock x:Name="HungerText" Margin="0,0,0,6" />
+            <ProgressBar x:Name="HungerBar" Height="8" Maximum="100" Margin="0,0,0,12" />
+            <TextBlock x:Name="EnergyText" Margin="0,0,0,6" />
+            <ProgressBar x:Name="EnergyBar" Height="8" Maximum="100" Margin="0,0,0,12" />
+            <TextBlock x:Name="BondText" Margin="0,0,0,6" />
+            <ProgressBar x:Name="BondBar" Height="8" Maximum="100" Margin="0,0,0,18" Foreground="#D39B3A" />
+            <Separator Margin="0,0,0,14" />
+            <TextBlock x:Name="HabitsText" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock x:Name="HobbiesText" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock x:Name="CompanionText" Foreground="#687078" />
+        </StackPanel>
+        <Button Grid.Row="2" Content="关闭" Width="76" Height="32" HorizontalAlignment="Right" IsCancel="True" />
+    </Grid>
+</Window>

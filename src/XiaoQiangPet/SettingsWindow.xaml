@@ -1,0 +1,164 @@
+<Window x:Class="XiaoQiangPet.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="桌宠设置" Width="620" Height="650" MinWidth="560" MinHeight="580"
+        WindowStartupLocation="CenterOwner" Background="#F5F4F1" FontFamily="Microsoft YaHei UI">
+    <Grid Margin="26,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock x:Name="TitleText" Text="桌宠设置" FontSize="23" FontWeight="SemiBold" Foreground="#2F3338" />
+            <TextBlock Text="让陪伴符合你的节奏。" Margin="0,4,0,0" Foreground="#71767C" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Margin="0,20,0,18" Background="Transparent">
+            <TabItem Header="基础">
+                <StackPanel Margin="20,24">
+                    <CheckBox x:Name="SoundCheckBox" Content="开启轻柔音效" Margin="0,0,0,14" />
+                    <TextBlock Text="音量" Foreground="#4B5056" />
+                    <Grid Margin="0,7,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Slider x:Name="VolumeSlider" Minimum="0" Maximum="1" TickFrequency="0.1" Margin="0,0,14,0" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="猫叫" Width="62" Height="30" Margin="0,0,7,0" Click="TestMeow_Click" />
+                            <Button Content="呼噜" Width="62" Height="30" Click="TestPurr_Click" />
+                        </StackPanel>
+                    </Grid>
+                    <CheckBox x:Name="MovementCheckBox" Content="允许宠物自己走动" Margin="0,0,0,14" />
+                    <CheckBox x:Name="TopmostCheckBox" Content="仅桌宠始终显示在其他窗口上方" Margin="0,0,0,14" />
+                    <CheckBox x:Name="StartupCheckBox" Content="登录 Windows 后自动启动" />
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="外观">
+                <Grid Margin="20,22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="190" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,18,0">
+                        <TextBlock Text="皮肤" Foreground="#4B5056" Margin="0,0,0,8" />
+                        <ListBox x:Name="SkinListBox" Height="210" DisplayMemberPath="Name"
+                                 SelectionChanged="SkinList_SelectionChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <Border Height="250" Background="#FAFAF8" BorderBrush="#D8D6D1"
+                                BorderThickness="1" CornerRadius="6" Padding="10">
+                            <Image x:Name="SkinPreviewImage" Stretch="Uniform" SnapsToDevicePixels="True" />
+                        </Border>
+                        <TextBlock x:Name="SkinNameText" Margin="0,14,0,4" FontSize="17"
+                                   FontWeight="SemiBold" Foreground="#2F3338" />
+                        <TextBlock x:Name="SkinDescriptionText" Foreground="#666C72"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="个性">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="宠物名字" Foreground="#4B5056" />
+                                <TextBox x:Name="NameBox" Height="32" Margin="0,6,0,14" Padding="7,4" MaxLength="12" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="它怎么称呼你" Foreground="#4B5056" />
+                                <TextBox x:Name="OwnerBox" Height="32" Margin="0,6,0,14" Padding="7,4" MaxLength="12" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="生日（可选）" Foreground="#4B5056" />
+                        <DatePicker x:Name="BirthdayPicker" Height="32" Margin="0,6,0,14" />
+                        <TextBlock Text="活泼程度" Foreground="#4B5056" />
+                        <Slider x:Name="ActivitySlider" Minimum="0" Maximum="100" Margin="0,6,0,12" />
+                        <TextBlock Text="黏人程度" Foreground="#4B5056" />
+                        <Slider x:Name="AttachmentSlider" Minimum="0" Maximum="100" Margin="0,6,0,12" />
+                        <TextBlock Text="好奇程度" Foreground="#4B5056" />
+                        <Slider x:Name="CuriositySlider" Minimum="0" Maximum="100" Margin="0,6,0,14" />
+                        <TextBlock Text="习惯" Foreground="#4B5056" Margin="0,0,0,7" />
+                        <WrapPanel x:Name="HabitPanel" />
+                        <TextBox x:Name="CustomHabitsBox" Height="30" Margin="0,5,0,12" Padding="7,3" ToolTip="用逗号分隔自定义习惯" />
+                        <TextBlock Text="爱好" Foreground="#4B5056" Margin="0,0,0,7" />
+                        <WrapPanel x:Name="HobbyPanel" />
+                        <TextBox x:Name="CustomHobbiesBox" Height="30" Margin="0,5,0,0" Padding="7,3" ToolTip="用逗号分隔自定义爱好" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="行为">
+                <StackPanel Margin="20,24">
+                    <TextBlock Text="主动行为频率" Foreground="#4B5056" />
+                    <Slider x:Name="FrequencySlider" Minimum="0" Maximum="100" TickFrequency="10" Margin="0,7,0,18" />
+                    <CheckBox x:Name="FollowCursorCheckBox" Content="允许观察和跟随鼠标" Margin="0,0,0,14" />
+                    <CheckBox x:Name="ReminderCheckBox" Content="允许轻柔提醒和主动求关注" Margin="0,0,0,14" />
+                    <CheckBox x:Name="WelcomeCheckBox" Content="离开一段时间后欢迎回来" Margin="0,0,0,20" />
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="安静时段开始" Foreground="#4B5056" />
+                            <ComboBox x:Name="QuietStartBox" Height="31" Margin="0,6,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="安静时段结束" Foreground="#4B5056" />
+                            <ComboBox x:Name="QuietEndBox" Height="31" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="聊天">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,20">
+                        <CheckBox x:Name="AiChatCheckBox" Content="开启 DeepSeek 对话" Margin="0,0,0,14" />
+                        <CheckBox x:Name="VoiceCheckBox" Content="开启语音对话窗口" Margin="0,0,0,14" />
+                        <CheckBox x:Name="VoiceSpeakCheckBox" Content="小强语音播报回复" Margin="0,0,0,14" />
+                        <CheckBox x:Name="AliyunSpeechCheckBox" Content="优先使用阿里云语音转文字" Margin="0,0,0,18" />
+                        <TextBlock Text="DeepSeek API Key" Foreground="#4B5056" />
+                        <PasswordBox x:Name="ApiKeyBox" Height="32" Padding="7,4" Margin="0,7,0,10" />
+                        <Grid Margin="0,0,0,18">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <Button x:Name="TestApiButton" Content="测试连接" Width="82" Height="30" Click="TestApi_Click" />
+                            <TextBlock x:Name="ApiStatusText" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
+                                       FontSize="12" Foreground="#71767C" TextWrapping="Wrap" />
+                        </Grid>
+                        <TextBlock Text="阿里云智能语音 AppKey" Foreground="#4B5056" />
+                        <TextBox x:Name="AliyunAppKeyBox" Height="32" Padding="7,4" Margin="0,7,0,12" />
+                        <TextBlock Text="AccessKey ID" Foreground="#4B5056" />
+                        <TextBox x:Name="AliyunAccessKeyIdBox" Height="32" Padding="7,4" Margin="0,7,0,12" />
+                        <TextBlock Text="AccessKey Secret" Foreground="#4B5056" />
+                        <PasswordBox x:Name="AliyunAccessKeySecretBox" Height="32" Padding="7,4" Margin="0,7,0,8" />
+                        <TextBlock x:Name="AliyunStatusText" FontSize="12" Foreground="#71767C" TextWrapping="Wrap"
+                                   Text="AK/SK 保存在 Windows 凭据库；录音会发送到阿里云一句话识别。" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="隐私">
+                <StackPanel Margin="20,24">
+                    <TextBlock Text="本地数据" FontWeight="SemiBold" Foreground="#2F3338" />
+                    <TextBlock Text="名字、个性、状态和行为偏好只保存在这台电脑。程序不包含广告或遥测。"
+                               Margin="0,8,0,20" TextWrapping="Wrap" Foreground="#596067" />
+                    <TextBlock Text="AI 对话" FontWeight="SemiBold" Foreground="#2F3338" />
+                    <TextBlock Text="仅在主动聊天时，将当前对话和宠物个性发送给 DeepSeek。API Key 保存在 Windows 凭据管理器。"
+                               Margin="0,8,0,20" TextWrapping="Wrap" Foreground="#596067" />
+                    <TextBlock Text="语音转文字" FontWeight="SemiBold" Foreground="#2F3338" />
+                    <TextBlock Text="开启阿里云识别时，麦克风录音会上传到阿里云智能语音交互（上海区）做语音转文字。AccessKey 保存在 Windows 凭据管理器。"
+                               Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#596067" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="取消" Width="76" Height="33" Margin="0,0,8,0" Click="Cancel_Click" />
+            <Button Content="保存" Width="76" Height="33" Background="#D39B3A" Foreground="White"
+                    BorderBrush="#B9852D" Click="Save_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

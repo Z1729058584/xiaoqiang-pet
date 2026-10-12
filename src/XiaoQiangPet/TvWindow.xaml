@@ -1,0 +1,86 @@
+<Window x:Class="XiaoQiangPet.TvWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="小强的小电视" Width="320" Height="400"
+        MinWidth="280" MinHeight="340"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterOwner" Background="#EFE8DC"
+        FontFamily="Microsoft YaHei UI" Closing="Window_Closing">
+    <Border Margin="14" Background="#2B2A28" CornerRadius="10" Padding="12,12,12,14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" MinHeight="130" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel LastChildFill="True" Margin="2,0,2,8">
+                <Ellipse Width="8" Height="8" Fill="#C4553A" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <TextBlock Text="小强小电视" Foreground="#E8E0D2" FontSize="13" FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="ChannelBadge" DockPanel.Dock="Right" Text="--"
+                           Foreground="#BFAE8D" FontSize="11" VerticalAlignment="Center" />
+            </DockPanel>
+
+            <Border Grid.Row="1" x:Name="ScreenChrome"
+                    Background="#11110F" BorderBrush="#4A463F" BorderThickness="3"
+                    CornerRadius="2" Padding="3" MinHeight="150" Margin="0,0,0,4">
+                <Grid ClipToBounds="True">
+                    <Rectangle Fill="#0A0A09" />
+                    <MediaElement x:Name="ScreenPlayer"
+                                  LoadedBehavior="Manual"
+                                  UnloadedBehavior="Stop"
+                                  Stretch="Uniform"
+                                  ScrubbingEnabled="True"
+                                  MediaOpened="ScreenPlayer_MediaOpened"
+                                  MediaEnded="ScreenPlayer_MediaEnded"
+                                  MediaFailed="ScreenPlayer_MediaFailed" />
+                    <Border x:Name="VideoStatusPanel" Background="#CC0A0A09"
+                            Visibility="Collapsed" Padding="10"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <TextBlock x:Name="VideoStatusText"
+                                   Foreground="#D8CDBB" FontSize="12" TextAlignment="Center"
+                                   TextWrapping="Wrap" LineHeight="18"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="EmptyHint"
+                               Text="还没有节目&#x0a;把视频放进节目文件夹"
+                               Foreground="#8A8478" FontSize="12" TextAlignment="Center"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               LineHeight="18" Visibility="Collapsed" />
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                <TextBlock x:Name="ProgramTitle" Text="待机" Foreground="#F2EBDF" FontSize="13"
+                           FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="ProgramMeta" Text="本地节目库" Foreground="#9C9385" FontSize="11"
+                           Margin="0,3,0,0" TextWrapping="Wrap" LineHeight="16" />
+            </StackPanel>
+
+            <UniformGrid Grid.Row="3" Columns="6" Margin="0,14,0,0">
+                <Button x:Name="FolderButton" Content="节目夹" Height="30" Margin="0,0,4,0"
+                        Click="OpenFolder_Click"
+                        Background="#3A3834" Foreground="#E8E0D2" BorderBrush="#5A564E" />
+                <Button x:Name="OpenFileButton" Content="外播" Height="30" Margin="2,0"
+                        Click="OpenFile_Click"
+                        Background="#3A3834" Foreground="#E8E0D2" BorderBrush="#5A564E"
+                        ToolTip="用系统默认播放器打开当前节目" />
+                <Button Content="◀" Height="30" Margin="2,0" Click="Prev_Click"
+                        Background="#3A3834" Foreground="#E8E0D2" BorderBrush="#5A564E"
+                        ToolTip="上一个节目" />
+                <Button x:Name="PlayPauseButton" Content="▶" Height="30" Margin="2,0"
+                        Click="PlayPause_Click"
+                        Background="#D39B3A" Foreground="White" BorderBrush="#B9852D"
+                        ToolTip="播放 / 暂停" />
+                <Button Content="▶|" Height="30" Margin="2,0" Click="Next_Click"
+                        Background="#3A3834" Foreground="#E8E0D2" BorderBrush="#5A564E"
+                        ToolTip="下一个节目" />
+                <Button x:Name="MuteButton" Content="音" Height="30" Margin="4,0,0,0" Click="Mute_Click"
+                        Background="#3A3834" Foreground="#E8E0D2" BorderBrush="#5A564E"
+                        ToolTip="静音" />
+            </UniformGrid>
+        </Grid>
+    </Border>
+</Window>

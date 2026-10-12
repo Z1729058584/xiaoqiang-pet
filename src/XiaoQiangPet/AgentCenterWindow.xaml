@@ -1,0 +1,59 @@
+<Window x:Class="XiaoQiangPet.AgentCenterWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="小强 Agent 中心" Width="1040" Height="740" MinWidth="780" MinHeight="580"
+ Background="#F3F6F5" FontFamily="Microsoft YaHei UI" WindowStartupLocation="CenterScreen">
+ <Window.Resources>
+  <Style TargetType="Button"><Setter Property="Padding" Value="11,6"/><Setter Property="Margin" Value="0,0,8,8"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="7"/></Style>
+ </Window.Resources>
+ <Grid Margin="20" Background="#F3F6F5">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14"><TextBlock Text="小强 Agent 中心" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="观察真实状态 · 受控执行 · 结果验证" Foreground="#5C6D69" VerticalAlignment="Bottom" Margin="14,0,0,3"/></DockPanel>
+  <TabControl Grid.Row="1" x:Name="Tabs">
+   <TabItem Header="秘密生活">
+    <Grid Margin="16"><Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="4*"/></Grid.ColumnDefinitions>
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel><Button Content="刷新状态" Click="RefreshGame_Click" DockPanel.Dock="Right"/><Button Content="打开游戏" Click="OpenGame_Click" DockPanel.Dock="Right"/><TextBlock Text="游戏状态" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
+      <TextBlock x:Name="GameStateText" Grid.Row="1" Margin="0,10,0,14" TextWrapping="Wrap" LineHeight="22"/>
+      <ListBox x:Name="ActionList" Grid.Row="2" SelectionChanged="Action_Changed" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+       <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="8"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15"/><TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="#596B68" Margin="0,4,0,0"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+     </Grid>
+     <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto"><StackPanel>
+      <TextBlock Text="执行控制" FontSize="19" FontWeight="SemiBold"/>
+      <TextBlock x:Name="SelectedActionText" Text="请选择当前可执行动作" TextWrapping="Wrap" Margin="0,10,0,12"/>
+      <Button x:Name="ExecuteActionButton" Content="执行选中动作" Click="ExecuteAction_Click" Background="#247D70" Foreground="White" HorizontalAlignment="Left" IsEnabled="False"/>
+      <Separator Margin="0,10"/>
+      <TextBlock Text="AI 下一步建议" FontSize="17" FontWeight="SemiBold"/>
+      <CheckBox x:Name="GameAiConsent" Content="允许发送当前游戏状态和可执行动作至 DeepSeek" Margin="0,10,0,8"/>
+      <WrapPanel><Button x:Name="SuggestGameButton" Content="生成行动计划" Click="SuggestGame_Click"/><Button x:Name="CancelGameAiButton" Content="停止" IsEnabled="False" Click="CancelGameAi_Click"/></WrapPanel>
+      <TextBlock x:Name="GamePlanText" TextWrapping="Wrap" LineHeight="21" Margin="0,4,0,12"/>
+      <TextBlock Text="Agent 执行日志" FontSize="17" FontWeight="SemiBold" Margin="0,8,0,6"/>
+      <TextBlock x:Name="GameLogText" TextWrapping="Wrap" Foreground="#596B68"/>
+     </StackPanel></ScrollViewer>
+    </Grid>
+   </TabItem>
+   <TabItem Header="宠物美照">
+    <Grid Margin="16"><Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <TextBlock Text="内置相册" FontSize="19" FontWeight="SemiBold"/>
+      <TextBlock Grid.Row="1" Text="无需 Key、模型或联网。聊天时说“给我看看雨夜照片”或“发一张游戏合照”，小强会直接发出来。" TextWrapping="Wrap" Foreground="#596B68" Margin="0,8,0,14"/>
+      <ListBox x:Name="GalleryList" Grid.Row="2" SelectionChanged="Gallery_Changed" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+       <ListBox.ItemTemplate><DataTemplate><Grid Margin="5"><Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Width="60" Height="60" BorderBrush="#CBD5D2" BorderThickness="1"><Image Source="{Binding Image}" Stretch="UniformToFill"/></Border>
+        <StackPanel Grid.Column="1" Margin="10,3,2,2"><TextBlock Text="{Binding Title}" FontWeight="SemiBold"/><TextBlock Text="{Binding Caption}" TextWrapping="Wrap" Foreground="#596B68" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+       </Grid></DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+     </Grid>
+     <Grid Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Border BorderBrush="#CDD7D4" BorderThickness="1" Background="#E9EFED"><Image x:Name="GalleryPreview" Stretch="Uniform"/></Border>
+      <TextBlock x:Name="GalleryTitle" Grid.Row="1" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,3"/>
+      <TextBlock x:Name="GalleryCaption" Grid.Row="2" TextWrapping="Wrap" Foreground="#596B68"/>
+     </Grid>
+    </Grid>
+   </TabItem>
+  </TabControl>
+  <TextBlock x:Name="AgentStatus" Grid.Row="2" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#596B68" Text="准备就绪"/>
+ </Grid>
+</Window>
